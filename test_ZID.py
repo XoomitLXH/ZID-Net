@@ -126,23 +126,17 @@ def main(args):
         args.test_name = 'hazy,clean'
         tag = 'Real-Dense'
     elif args.type == 5:
-        args.train_dir = os.path.join(script_dir, 'datasets_train', 'NYU')
+        args.train_dir = os.path.join(script_dir, 'datasets_train', 'ITS')
         args.train_name = 'hazy,clean'
-        args.test_dir = os.path.join(script_dir, 'datasets_test', 'NYU')
+        args.test_dir = os.path.join(script_dir, 'datasets_test', 'ITS')
         args.test_name = 'hazy,clean'
-        tag = 'NYU'
+        tag = 'ITS'
     elif args.type == 6:
         args.train_dir = os.path.join(script_dir, 'datasets_train', 'OTS')
         args.train_name = 'hazy,clean'
         args.test_dir = os.path.join(script_dir, 'datasets_test', 'OTS')
         args.test_name = 'hazy,clean'
         tag = 'OTS'
-    elif args.type == 7:
-        args.train_dir = os.path.join(script_dir, 'datasets_train', 'O-HAZY')
-        args.train_name = 'hazy,clean'
-        args.test_dir = os.path.join(script_dir, 'datasets_test', 'O-HAZY')
-        args.test_name = 'hazy,clean'
-        tag = 'O-HAZY'
     if os.path.isfile(args.model_save_dir):
         model_dir = os.path.dirname(args.model_save_dir)
         model_file = os.path.basename(args.model_save_dir)
@@ -278,6 +272,6 @@ if __name__ == '__main__':
     parser.add_argument('--test_name', type=str, default='hazy,clean')
     parser.add_argument('--num', type=str, default='best', help='Specific epoch to load, or \'best\' for latest best')
     parser.add_argument('--use_bn', action='store_true', help='if bs>8 please use bn')
-    parser.add_argument("--type", default=5, type=int, help="choose a type 0-11")
+    parser.add_argument("--type", default=5, type=int, help="choose a type 0-6")
     args = parser.parse_args()
     main(args)

@@ -48,17 +48,17 @@ ZID-Net/
 |   |   |-- hazy/
 |   |   `-- clean/
 |   |-- Real-Dense/
-|   |-- NYU/
+|   |-- ITS/
 |   |-- OTS/
-|   `-- O-HAZY/
+|   `-- ...
 |-- datasets_test/
 |   |-- Real-Thin/
 |   |   |-- hazy/
 |   |   `-- clean/
 |   |-- Real-Dense/
-|   |-- NYU/
+|   |-- ITS/
 |   |-- OTS/
-|   `-- O-HAZY/
+|   `-- ...
 `-- ...
 ```
 
@@ -79,22 +79,21 @@ Current dataset type mappings:
 - `2`: `Remote_Thick`
 - `3`: `Real-Thin`
 - `4`: `Real-Dense`
-- `5`: `NYU`
+- `5`: `ITS`
 - `6`: `OTS`
-- `7`: `O-HAZY`
 
 ## Testing
 
 Example:
 
 ```bash
-python test_ZID.py --type 5 --model_save_dir ./output_result_ZID/NYU/epoch_xxx_xx.xx_x.xxx.pkl --gpus 0
+python test_ZID.py --type 5 --model_save_dir ./output_result_ZID/ITS/epoch_xxx_xx.xx_x.xxx.pkl --gpus 0
 ```
 
 If `--model_save_dir` points to a folder, the script can load the best checkpoint with:
 
 ```bash
-python test_ZID.py --type 5 --model_save_dir ./output_result_ZID/NYU --num best --gpus 0
+python test_ZID.py --type 5 --model_save_dir ./output_result_ZID/ITS --num best --gpus 0
 ```
 
 ## GitHub Scope

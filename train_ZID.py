@@ -48,7 +48,7 @@ parser.add_argument(
 )
 parser.add_argument('-train_batch_size', help='Set the training batch size', default=4, type=int)
 parser.add_argument('-train_epoch', help='Set the training epoch', default=60000, type=int)
-parser.add_argument("--type", default=5, type=int, help="choose a type 0-11")
+parser.add_argument("--type", default=5, type=int, help="choose a type 0-6")
 parser.add_argument('--train_dir', type=str, default='D:/Dehaze/UME-NET/UME-Net-train/datasets_train/Outdoor/train/')
 parser.add_argument('--train_name', type=str, default='hazy,clean')
 parser.add_argument('--test_dir', type=str, default='D:/Dehaze/UME-NET/UME-Net-train/datasets_test/Outdoor/test/')
@@ -281,23 +281,17 @@ elif args.type == 4:
     args.test_name = 'hazy,clean'
     tag = 'Real-Dense'
 elif args.type == 5:
-    args.train_dir = os.path.join(script_dir, 'datasets_train', 'NYU')
+    args.train_dir = os.path.join(script_dir, 'datasets_train', 'ITS')
     args.train_name = 'hazy,clean'
-    args.test_dir = os.path.join(script_dir, 'datasets_test', 'NYU')
+    args.test_dir = os.path.join(script_dir, 'datasets_test', 'ITS')
     args.test_name = 'hazy,clean'
-    tag = 'NYU'
+    tag = 'ITS'
 elif args.type == 6:
     args.train_dir = os.path.join(script_dir, 'datasets_train', 'OTS')
     args.train_name = 'hazy,clean'
     args.test_dir = os.path.join(script_dir, 'datasets_test', 'OTS')
     args.test_name = 'hazy,clean'
     tag = 'OTS'
-elif args.type == 7:
-    args.train_dir = os.path.join(script_dir, 'datasets_train', 'O-HAZY')
-    args.train_name = 'hazy,clean'
-    args.test_dir = os.path.join(script_dir, 'datasets_test', 'O-HAZY')
-    args.test_name = 'hazy,clean'
-    tag = 'O-HAZY'
 if __name__ == '__main__':
     print('We are training datasets: ', tag)
     getTxt(args.train_dir, args.train_name, args.test_dir, args.test_name)
